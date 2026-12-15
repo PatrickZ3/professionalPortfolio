@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="180" height="180">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F1F2F8"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#E8E9F8"/>
+      <stop offset="0.55" stop-color="#D8DBF4"/>
+      <stop offset="1" stop-color="#C1C4EB"/>
+    </linearGradient>
+    <!-- Crayon: wobble the edge, then lay pale and purple streaks inside the shape -->
+    <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.9" numOctaves="2" seed="11" result="n1"/>
+      <feColorMatrix in="n1" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.5 0 0 0 -0.66" result="light"/>
+      <feComposite in="light" in2="rough" operator="in" result="lightIn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.7" numOctaves="2" seed="23" result="n2"/>
+      <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0.294  0 0 0 0 0.325  0 0 0 0 0.788  1.0 0 0 0 -0.5" result="dark"/>
+      <feComposite in="dark" in2="rough" operator="in" result="darkIn"/>
+      <feMerge><feMergeNode in="rough"/><feMergeNode in="darkIn"/><feMergeNode in="lightIn"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Square, opaque tile: iOS rounds the corners itself -->
+  <rect width="64" height="64" fill="url(#tile)"/>
+  <!-- Group is turned -30deg so the streaks run diagonally; the clover is turned back upright -->
+  <g transform="rotate(-30 32 32)" filter="url(#crayon)">
+    <path transform="rotate(30 32 32) translate(0 -1)" d="M21 21a11 11 0 1 1 22 0a11 11 0 1 1 -22 0Z M33 33a11 11 0 1 1 22 0a11 11 0 1 1 -22 0Z M21 43a11 11 0 1 1 22 0a11 11 0 1 1 -22 0Z M9 33a11 11 0 1 1 22 0a11 11 0 1 1 -22 0Z M21 21H43V43H21Z" fill="url(#body)"/>
+  </g>
+</svg>
