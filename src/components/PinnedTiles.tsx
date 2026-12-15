@@ -3,7 +3,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { profile } from "@/content/profile";
 
 const tile =
-  "tile flex h-[52px] items-center justify-center rounded-xl bg-glass text-sidebar-ink hover:bg-white/85";
+  "tile flex h-[52px] items-center justify-center rounded-xl bg-glass text-sidebar-ink hover:bg-tile-hover";
 
 /** Four pinned tiles in one row: GitHub, LinkedIn, Email, Resume. */
 export default function PinnedTiles() {

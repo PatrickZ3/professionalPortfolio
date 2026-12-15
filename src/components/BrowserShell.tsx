@@ -61,7 +61,7 @@ export default function BrowserShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh p-2 nav:flex nav:h-dvh nav:gap-2">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-tab"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:shadow-tab"
       >
         Skip to content
       </a>
@@ -81,7 +81,7 @@ export default function BrowserShell({ children }: { children: ReactNode }) {
           aria-label="Open menu"
           aria-expanded={drawerOpen}
           aria-controls="drawer"
-          className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-glass text-sidebar-ink hover:bg-white/85"
+          className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-glass text-sidebar-ink hover:bg-tile-hover"
         >
           <Menu size={20} aria-hidden="true" />
         </button>

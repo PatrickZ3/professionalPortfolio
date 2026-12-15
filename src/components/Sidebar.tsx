@@ -8,6 +8,7 @@ import FolderGroup from "@/components/FolderGroup";
 import LetterSquare from "@/components/LetterSquare";
 import PinnedTiles from "@/components/PinnedTiles";
 import SidebarTab from "@/components/SidebarTab";
+import ThemeToggle from "@/components/ThemeToggle";
 import { categories, getProject, projectsIn, type CategoryId } from "@/content/projects";
 
 const mainTabs = [
@@ -69,7 +70,7 @@ export default function Sidebar({ onClose }: Props) {
             onClick={onClose}
             aria-label="Close menu"
             data-drawer-close
-            className="-mr-2 flex size-11 items-center justify-center rounded-[10px] text-sidebar-ink hover:bg-white/45"
+            className="-mr-2 flex size-11 items-center justify-center rounded-[10px] text-sidebar-ink hover:bg-tab-hover"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -88,7 +89,7 @@ export default function Sidebar({ onClose }: Props) {
           ))}
         </ul>
 
-        <div className="rounded-[14px] border border-white/60 bg-folder p-1.5">
+        <div className="rounded-[14px] border border-folder-line bg-folder p-1.5">
           <FolderGroup name="Projects" level="root" open={projectsOpen} onToggle={() => setProjectsOpen((o) => !o)}>
             <SidebarTab
               href="/projects"
@@ -125,7 +126,10 @@ export default function Sidebar({ onClose }: Props) {
         </div>
       </nav>
 
-      <p className="px-2 text-[13px] text-sidebar-muted">Patrick Lay · Toronto</p>
+      <div className="flex items-center justify-between gap-2 pl-2">
+        <p className="text-[13px] text-sidebar-muted">Patrick Lay · Toronto</p>
+        <ThemeToggle />
+      </div>
     </div>
   );
 }

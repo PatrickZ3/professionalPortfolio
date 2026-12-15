@@ -17,14 +17,9 @@ export default function AboutPage() {
     <article className="flex flex-col gap-12">
       <header className="flex flex-col gap-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-          <Image
-            src={profile.photo}
-            alt="Patrick Lay"
-            width={96}
-            height={96}
-            priority
-            className="size-24 shrink-0 rounded-full object-cover"
-          />
+          <div className="photo-blob size-[104px] shrink-0">
+            <Image src={profile.photo} alt="Patrick Lay" fill priority sizes="104px" className="object-cover" />
+          </div>
           <div className="flex flex-col items-start gap-2">
             <p className="inline-flex items-center gap-2 rounded-full bg-success-bg px-3 py-1 text-sm font-semibold text-success">
               <span className="size-2 rounded-full bg-success" aria-hidden="true" />

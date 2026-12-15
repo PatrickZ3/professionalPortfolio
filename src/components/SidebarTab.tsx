@@ -14,7 +14,7 @@ export default function SidebarTab({ href, label, icon, active, size = "main" }:
   const base =
     "sidebar-tab flex w-full min-h-11 items-center gap-2.5 rounded-[10px] px-2.5 text-sidebar-ink";
   const text = size === "main" ? "text-[15px]" : "text-sm";
-  const state = active ? "bg-white font-semibold shadow-tab" : "font-medium hover:bg-white/45";
+  const state = active ? "bg-surface font-semibold shadow-tab" : "font-medium hover:bg-tab-hover";
 
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className={`${base} ${text} ${state}`}>

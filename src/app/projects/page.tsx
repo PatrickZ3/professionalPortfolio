@@ -25,7 +25,7 @@ export default function ProjectsPage() {
               <Folder size={15} aria-hidden="true" className="fill-sidebar-icon text-sidebar-icon" />
               {cat.name}
             </h2>
-            <ul className="divide-y divide-line-2 overflow-hidden rounded-[14px] border border-line bg-white">
+            <ul className="divide-y divide-line-2 overflow-hidden rounded-[14px] border border-line bg-surface">
               {items.map((p) => (
                 <li key={p.slug}>
                   <ProjectRow project={p} />

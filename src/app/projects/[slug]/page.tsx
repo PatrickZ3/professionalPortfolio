@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MetaGrid from "@/components/MetaGrid";
-import ProjectImages from "@/components/ProjectImages";
+import ProjectGallery from "@/components/ProjectGallery";
+import ProjectLinks from "@/components/ProjectLinks";
 import { getCategory, getProject, projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,10 +47,11 @@ export default async function ProjectPage({ params }: Props) {
         </nav>
         <h1 className="page-title text-[44px] sm:text-[48px]">{project.name}</h1>
         <p className="text-[18px] leading-[1.6] text-ink-2 sm:text-[19px]">{project.tagline}</p>
+        <ProjectLinks project={project} />
       </header>
 
       <MetaGrid project={project} />
-      <ProjectImages project={project} />
+      <ProjectGallery project={project} />
 
       <div className="grid gap-10 sm:grid-cols-2">
         <section aria-labelledby="does" className="flex flex-col gap-3">

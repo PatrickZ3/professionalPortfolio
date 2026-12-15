@@ -17,6 +17,8 @@ export type ProjectImage = {
  */
 export type ImageLayout = "cover" | "contain" | "phones";
 
+export type Slide = { layout: ImageLayout; images: ProjectImage[] };
+
 export type Project = {
   slug: string;
   name: string;
@@ -34,8 +36,8 @@ export type Project = {
   does: string;
   story: { label: string; body: string };
   links: { website?: string; github?: string };
-  images: ProjectImage[];
-  layout: ImageLayout;
+  /** Screenshot slides; more than one turns the frame into a carousel. */
+  slides: Slide[];
   /** Shows the "built with Claude Code" note on the project page. */
   aiAssisted?: boolean;
 };
@@ -69,15 +71,82 @@ export const projects: Project[] = [
       website: "https://udah-plum.vercel.app",
       github: "https://github.com/PatrickZ3/udah",
     },
-    images: [
+    slides: [
       {
-        src: "/projects/udah/today-desktop.png",
-        alt: "Udah? Today screen on desktop: missed doses from yesterday with Mark taken buttons, a progress ring showing 1 of 4 doses recorded, and a refill warning.",
-        width: 2880,
-        height: 1800,
+        layout: "cover",
+        images: [
+          {
+            src: "/projects/udah/today-desktop.png",
+            alt: "Udah? Today screen on desktop: missed doses from yesterday with Mark taken buttons, a progress ring showing 1 of 4 doses recorded, and a refill warning.",
+            width: 2880,
+            height: 1800,
+          },
+        ],
+      },
+      {
+        layout: "phones",
+        images: [
+          {
+            src: "/projects/udah/today.png",
+            alt: "Today screen on a phone: a missed dose from yesterday and this morning's doses, one taken with a mild dizziness note.",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/projects/udah/log-dose.png",
+            alt: "Log dose sheet: Lisinopril 10 mg marked taken at 10:11 PM, with optional side effects such as dizziness.",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/projects/udah/history.png",
+            alt: "History calendar for December 2026 with a taken or missed mark on each day: 47 of 51 doses recorded so far this month.",
+            width: 780,
+            height: 1688,
+          },
+        ],
+      },
+      {
+        layout: "phones",
+        images: [
+          {
+            src: "/projects/udah/insights.png",
+            alt: "Insights: 83% of recorded doses taken over 30 days, with a daily bar chart and a breakdown by medication.",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/projects/udah/doctor-report.png",
+            alt: "Doctor report: a one-page summary for Nov 14 to Dec 13 showing 83% of recorded doses taken and each medication's schedule.",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/projects/udah/medication-detail.png",
+            alt: "Lisinopril detail: two days of supply left with a refill warning, the last 14 days of doses and a recent log.",
+            width: 780,
+            height: 1688,
+          },
+        ],
+      },
+      {
+        layout: "phones",
+        images: [
+          {
+            src: "/projects/udah/drug-details.png",
+            alt: "Drug details for APO-Atorvastatin from Health Canada's Drug Product Database: DIN, active ingredient, form, drug class and manufacturer.",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/projects/udah/pharmacies.png",
+            alt: "Pharmacies near you: a map and list of nearby pharmacies with opening hours, directions and call buttons.",
+            width: 780,
+            height: 1688,
+          },
+        ],
       },
     ],
-    layout: "cover",
     aiAssisted: true,
   },
   {
@@ -102,27 +171,31 @@ export const projects: Project[] = [
       website: "https://napas-chi.vercel.app",
       github: "https://github.com/PatrickZ3/Napas",
     },
-    images: [
+    slides: [
       {
-        src: "/projects/napas/start.png",
-        alt: "Napas start screen: Use my location button and city search.",
-        width: 780,
-        height: 1688,
-      },
-      {
-        src: "/projects/napas/result-bad-air.png",
-        alt: "Napas result for Beijing: U.S. AQI 289, Very Unhealthy, with advice to wear an N95, KN95 or P100 outdoors.",
-        width: 780,
-        height: 1688,
-      },
-      {
-        src: "/projects/napas/result-canada-aqhi.png",
-        alt: "Napas result for Toronto: Air Quality Health Index 3, Low risk, no mask needed, measured at the Toronto Downtown station.",
-        width: 780,
-        height: 1688,
+        layout: "phones",
+        images: [
+          {
+            src: "/projects/napas/start.png",
+            alt: "Napas start screen: Use my location button and city search.",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/projects/napas/result-bad-air.png",
+            alt: "Napas result for Beijing: U.S. AQI 289, Very Unhealthy, with advice to wear an N95, KN95 or P100 outdoors.",
+            width: 780,
+            height: 1688,
+          },
+          {
+            src: "/projects/napas/result-canada-aqhi.png",
+            alt: "Napas result for Toronto: Air Quality Health Index 3, Low risk, no mask needed, measured at the Toronto Downtown station.",
+            width: 780,
+            height: 1688,
+          },
+        ],
       },
     ],
-    layout: "phones",
     aiAssisted: true,
   },
   {
@@ -145,15 +218,19 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/PatrickZ3/Kompak",
     },
-    images: [
+    slides: [
       {
-        src: "/projects/kompak.png",
-        alt: "Kompak project board with task cards in columns.",
-        width: 1920,
-        height: 1440,
+        layout: "contain",
+        images: [
+          {
+            src: "/projects/kompak.png",
+            alt: "Kompak project board with task cards in columns.",
+            width: 1920,
+            height: 1440,
+          },
+        ],
       },
     ],
-    layout: "contain",
   },
   {
     slug: "jajan",
@@ -175,15 +252,19 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/PatrickZ3/Jajan",
     },
-    images: [
+    slides: [
       {
-        src: "/projects/jajan.png",
-        alt: "Three Jajan phone screens: a monthly calendar with daily totals, the add expense form, and the category picker.",
-        width: 1920,
-        height: 1440,
+        layout: "contain",
+        images: [
+          {
+            src: "/projects/jajan.png",
+            alt: "Three Jajan phone screens: a monthly calendar with daily totals, the add expense form, and the category picker.",
+            width: 1920,
+            height: 1440,
+          },
+        ],
       },
     ],
-    layout: "contain",
   },
   {
     slug: "eventure",
@@ -196,25 +277,29 @@ export const projects: Project[] = [
     short: "AI event picks with a voice assistant",
     tagline:
       "Suggests events that fit your interests and your free time. Built in eight hours at the Toronto Tech Week Hackathon 2025.",
-    stack: ["OpenAI", "Perplexity API", "ElevenLabs"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI"],
     does:
       "Eventure matches events to your preferences and availability with AI suggestions, and has an ElevenLabs voice assistant you can talk to.",
     story: {
       label: "My role",
-      body: "I was the front-end developer on a team of four. We built Eventure in an eight-hour hackathon at Toronto Tech Week in June 2025.",
+      body: "I was the front-end developer on a four-person team and built the complete front-end with Next.js, TypeScript and Tailwind CSS. I worked with the back-end developer to bring OpenAI and Perplexity results and ElevenLabs Voice AI into the experience. We delivered a working product in the eight-hour build window at Toronto Tech Week in June 2025.",
     },
     links: {
       github: "https://github.com/Sawyerh1229/TheCallBacks",
     },
-    images: [
+    slides: [
       {
-        src: "/projects/eventure.png",
-        alt: "Eventure screen showing suggested events.",
-        width: 1920,
-        height: 1440,
+        layout: "contain",
+        images: [
+          {
+            src: "/projects/eventure.png",
+            alt: "Eventure screen showing suggested events.",
+            width: 1920,
+            height: 1440,
+          },
+        ],
       },
     ],
-    layout: "contain",
   },
 ];
 

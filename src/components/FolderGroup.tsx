@@ -28,7 +28,7 @@ export default function FolderGroup({ name, count, open, onToggle, level = "sub"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={bodyId}
-        className={`flex w-full min-h-11 items-center gap-2.5 rounded-[10px] px-2.5 text-left text-sidebar-ink hover:bg-white/45 ${
+        className={`flex w-full min-h-11 items-center gap-2.5 rounded-[10px] px-2.5 text-left text-sidebar-ink hover:bg-tab-hover ${
           isRoot ? "text-[15px] font-semibold" : "text-sm font-medium"
         }`}
       >

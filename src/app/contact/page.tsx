@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const row =
-  "contact-row flex min-h-[76px] items-center justify-between gap-4 px-5 py-4 hover:bg-[#F6F7F9]";
+  "contact-row flex min-h-[76px] items-center justify-between gap-4 px-5 py-4 hover:bg-hover";
 
 export default function ContactPage() {
   const { links } = profile;
@@ -23,7 +23,7 @@ export default function ContactPage() {
         <p className="text-[15px] text-muted">{profile.timezone}</p>
       </header>
 
-      <ul className="flex flex-col self-start overflow-hidden rounded-[14px] border border-line bg-white">
+      <ul className="flex flex-col self-start overflow-hidden rounded-[14px] border border-line bg-surface">
         <li className="border-b border-line">
           <a href={`mailto:${links.email}`} className={row}>
             <span className="flex min-w-0 flex-col">
@@ -57,7 +57,7 @@ export default function ContactPage() {
           <a
             href={links.resume}
             download
-            className="flex min-h-[60px] items-center justify-between gap-4 bg-ink px-5 font-semibold text-white hover:bg-ink-2"
+            className="flex min-h-[60px] items-center justify-between gap-4 bg-ink px-5 font-semibold text-on-ink hover:bg-ink-2"
           >
             Download resume
             <Download size={18} aria-hidden="true" />

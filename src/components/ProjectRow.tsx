@@ -7,7 +7,7 @@ export default function ProjectRow({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="project-row flex items-center gap-4 px-4 py-3.5 hover:bg-[#F6F7F9] sm:px-5"
+      className="project-row flex items-center gap-4 px-4 py-3.5 hover:bg-hover sm:px-5"
     >
       <LetterSquare letter={project.letter} color={project.color} size={36} />
       <span className="min-w-0 flex-1">

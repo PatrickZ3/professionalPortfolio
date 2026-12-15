@@ -22,6 +22,17 @@
   --color-hackathon: #8a3e0f;
   --color-link: #3949c9;
 
+  /* Surfaces and states that flip in dark mode */
+  --color-surface: #ffffff; /* cards, active tab, rows on the page */
+  --color-hover: #f6f7f9; /* row hover on the page */
+  --color-tab-hover: rgb(255 255 255 / 0.45); /* hover in the sidebar */
+  --color-tile-hover: rgb(255 255 255 / 0.85);
+  --color-line-strong: #c9cdd6;
+  --color-panel: #f4f5f8; /* tint behind screenshots */
+  --color-on-ink: #ffffff; /* text on solid ink buttons */
+  --color-switch: #c3c7e8; /* theme switch track, light */
+  --color-folder-line: rgb(255 255 255 / 0.6);
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
 
@@ -29,6 +40,43 @@
 
   --shadow-tab: 0 1px 3px rgb(20 24 60 / 0.14);
   --shadow-card: 0 1px 3px rgb(20 24 60 / 0.12);
+}
+
+/*
+ * Dark mode. A night version of the lilac window: deep indigo frame, slate
+ * card, light text. Set by data-theme on <html> (see ThemeScript/ThemeToggle).
+ * Every text colour here is >= 4.5:1 on --color-page and --color-surface.
+ */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-frame: #1a1c2e;
+  --color-page: #212335;
+  --color-ink: #eceef6;
+  --color-ink-2: #c9ccdb;
+  --color-muted: #9da2b8;
+  --color-line: #363a52;
+  --color-line-2: #2d3047;
+  --color-sidebar-ink: #e4e6f7;
+  --color-sidebar-muted: #a7abd0;
+  --color-sidebar-icon: #8c91c0;
+  --color-glass: rgb(255 255 255 / 0.07);
+  --color-folder: rgb(255 255 255 / 0.035);
+  --color-success-bg: #1d3a2c;
+  --color-success: #86d8ad;
+  --color-now-bg: #1e2c27;
+  --color-now-line: #2f4a3d;
+  --color-link: #a3adff;
+  --color-surface: #2a2d42;
+  --color-hover: #303450;
+  --color-tab-hover: rgb(255 255 255 / 0.06);
+  --color-tile-hover: rgb(255 255 255 / 0.13);
+  --color-line-strong: #4a4f6e;
+  --color-panel: #1b1d2c;
+  --color-on-ink: #1a1c2e;
+  --color-switch: #4b53c9;
+  --color-folder-line: rgb(255 255 255 / 0.08);
+  --shadow-tab: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.35);
 }
 
 @layer base {
@@ -84,6 +132,32 @@
     overflow: hidden;
   }
 
+  /* Carousel slides: only the active one is visible */
+  .gallery-slide {
+    opacity: 0;
+  }
+  .gallery-slide[data-active="true"] {
+    opacity: 1;
+  }
+
+  /* Profile photo: a soft organic blob with a lens-like rim */
+  .photo-blob {
+    position: relative;
+    overflow: hidden;
+    border-radius: 47% 53% 42% 58% / 56% 44% 56% 44%;
+  }
+  .photo-blob::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 0 -7px 10px -3px rgb(20 24 60 / 0.32),
+      inset 5px 0 8px -4px rgb(20 24 60 / 0.18),
+      inset 0 5px 8px -3px rgb(255 255 255 / 0.45);
+  }
+
   /* Mobile drawer and its backdrop */
   .drawer {
     transform: translateX(-105%);
@@ -132,6 +206,16 @@
   }
   .contact-row:hover .lucide-arrow-up-right.arrow {
     transform: translate(2px, -2px);
+  }
+
+  /* Carousel crossfade */
+  .gallery-slide {
+    transition: opacity 260ms ease;
+  }
+
+  /* Theme switch knob */
+  .theme-knob {
+    transition: transform 200ms cubic-bezier(0.3, 0.7, 0.3, 1);
   }
 
   /* Folder open/close */
