@@ -1,1 +1,104 @@
 @import "tailwindcss";
+
+@theme {
+  /* Design tokens from docs/redesign-brief.md */
+  --color-frame: #d8dbf4;
+  --color-page: #fcfcfb;
+  --color-ink: #191c24;
+  --color-ink-2: #2c3140;
+  --color-muted: #5b6272;
+  --color-line: #e4e6eb;
+  --color-line-2: #eef0f3;
+  --color-sidebar-ink: #1f2340;
+  --color-sidebar-muted: #4a4f75;
+  --color-sidebar-icon: #6b7096;
+  --color-glass: rgb(255 255 255 / 0.6);
+  --color-folder: rgb(255 255 255 / 0.35);
+  --color-success-bg: #e6f4ec;
+  --color-success: #17633f;
+  --color-now-bg: #f1f6f2;
+  --color-now-line: #d5e6da;
+  --color-hackathon-bg: #fbeadb;
+  --color-hackathon: #8a3e0f;
+  --color-link: #3949c9;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --breakpoint-nav: 56.25rem; /* 900px: sidebar beside content from here up */
+
+  --shadow-tab: 0 1px 3px rgb(20 24 60 / 0.14);
+  --shadow-card: 0 1px 3px rgb(20 24 60 / 0.12);
+}
+
+@layer base {
+  html {
+    background: var(--color-frame);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-frame);
+  }
+}
+
+@layer components {
+  /* Uppercase section labels (SKILLS, WHAT IT DOES, ...) */
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--color-ink);
+  }
+
+  /* Collapsible folder contents: rows go 0fr -> 1fr so the height can animate. */
+  .folder-body {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+  .folder-body[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .folder-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Mobile drawer and its backdrop */
+  .drawer {
+    transform: translateX(-105%);
+    visibility: hidden;
+  }
+  .drawer[data-open="true"] {
+    transform: none;
+    visibility: visible;
+  }
+  .drawer-backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .drawer-backdrop[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
