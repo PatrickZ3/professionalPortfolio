@@ -53,3 +53,5 @@ These are intentionally public client-side EmailJS settings (`NEXT_PUBLIC_`); ne
 ## Redesign in progress
 
 Redesign in progress: read docs/redesign-brief.md (plus docs/screenshots and docs/reference) and the facts in docs/context/ before working on the new layout. Facts come from docs/context/; layout and style come from the brief.
+
+Decisions and build phases are in PLAN.md. Follow it; where PLAN.md and docs/redesign-brief.md disagree, PLAN.md wins.
