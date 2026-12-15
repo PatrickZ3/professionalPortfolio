@@ -2,19 +2,22 @@
 
 ## Project overview
 
-A personal portfolio for Patrick Lay, built with the Next.js App Router. It presents a profile, selected projects, about/skills, experience, and a contact form. The home page is `/`; the full project collection is `/allProject`.
+Patrick Lay's portfolio (https://patlay.vercel.app), built with the Next.js App Router. It looks like an Arc/Dia-style browser window: a sidebar of tabs and project folders on the left, and each page in a rounded card on the right. Below 900px the sidebar becomes a slide-over drawer opened from a compact top bar.
+
+Routes: `/` (About me), `/experience`, `/projects`, `/projects/[slug]`, `/contact`. `/allProject` (the old site's route) redirects to `/projects`.
 
 ## Stack and structure
 
-- Next.js 15, React 19, TypeScript (strict mode), Tailwind CSS 4, and custom global CSS.
-- `src/app/page.tsx` — homepage composition and profile/featured projects.
-- `src/app/allProject/page.tsx` — all-projects page.
-- `src/app/components/` — reusable sections: about, contact, experience, footer, project, and skill details.
-- `src/app/data/project.js` — featured and full project lists, with local image paths and external links.
-- `src/app/data/about-me.js` — terminal-style profile statements.
-- `src/app/globals.css` — main visual system and responsive styles; most styling is class-based custom CSS with some Tailwind utilities.
-- `src/app/layout.tsx` — root layout, Geist font setup, and page metadata.
-- `public/` — portfolio imagery, icons, and `PatrickLay_Resume.pdf`.
+- Next.js 15, React 19, TypeScript (strict), Tailwind CSS 4, `lucide-react` icons. No component library, no database, no CMS.
+- `src/content/`: all site content, as typed data. Edit content here, not in components.
+  - `profile.ts`: name, badge, bio, stats, skills, links, the "Latest project" slug, site host/URL.
+  - `experience.ts`: timeline entries and education.
+  - `projects.ts`: projects and categories. Sidebar folders, `/projects` groups and project pages are all generated from it.
+- `src/app/`: routes, each with its own `metadata` and `opengraph-image.tsx`. `layout.tsx` wraps every page in `BrowserShell` and loads Inter + Space Grotesk. `globals.css` holds the design tokens (`@theme`), a few component classes, and all motion.
+- `src/components/`: `BrowserShell` (frame, mobile top bar and drawer, content card), `Sidebar` (folder state, active tab from `usePathname()`), `AddressBar`, `PinnedTiles`, `SidebarTab`, `FolderGroup`, `LetterSquare`, `ProjectRow`, `MetaGrid`, `ProjectImages`, `BrandIcons` (GitHub/LinkedIn, since lucide 1.x has no brand icons).
+- `src/lib/og.tsx`: shared Open Graph image renderer.
+- `public/`: `portrait.png`, `PatrickLay_Resume.pdf`, and screenshots under `public/projects/`.
+- `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`: the clover favicon. Sources and notes are in `docs/favicon/`.
 
 ## Local development and checks
 
@@ -23,35 +26,22 @@ Use Node.js with npm and the checked-in `package-lock.json`.
 ```bash
 npm install
 npm run dev       # Next.js dev server (Turbopack), normally http://localhost:3000
-npm run lint      # ESLint via the package script
-npm run build     # production build
+npm run lint      # ESLint
+npm run build     # production build; also type-checks
 npm start         # serve a production build
 ```
 
-There is no test script or configured automated test suite in `package.json`. Use `npm run lint` and `npm run build` as the available project checks; do not claim a test suite passed unless one is added and run.
+There is no automated test suite. `npm run lint` and `npm run build` are the project checks; don't claim tests passed unless a suite is added and run.
 
 ## Environment variables
 
-The contact form sends mail from the browser using `@emailjs/browser`. Configure these in the project environment (for local development, `.env.local` or the environment file used by the deployment):
-
-- `NEXT_PUBLIC_EMAILJS_SERVICE_ID`
-- `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`
-- `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`
-
-These are intentionally public client-side EmailJS settings (`NEXT_PUBLIC_`); never put private credentials in client code. Other currently listed project variables include `NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL`, but no Supabase integration or use of that value was found in the portfolio source. Do not add secrets to this handoff file.
+None are needed. The old EmailJS contact form was removed, so `NEXT_PUBLIC_EMAILJS_*` (and the unused `NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL`) can be deleted from `.env` and from the Vercel project. Never commit `.env`.
 
 ## Conventions and constraints
 
-- Keep routes in `src/app/` and shared page sections in `src/app/components/`; preserve the existing App Router structure.
-- Portfolio project entries are currently maintained in `src/app/data/project.js`; use the existing fields (`name`, `image`, `description`, `github`, `liveDemo`) and ensure image paths resolve under `public/`.
-- Profile/interest copy currently lives in `src/app/data/about-me.js`; experience entries are currently defined in `src/app/components/experience.tsx`.
-- The contact form is a client component and uses EmailJS directly from the browser. Preserve its existing variable names unless intentionally changing the EmailJS template contract.
-- Global and responsive styling lives in `src/app/globals.css`; inspect existing breakpoints and class names before changing layout.
-- This project has no CMS or application database configured. Avoid inventing integrations or replacing the current static content flow unless requested.
-- Repository: `PatrickZ3/professionalPortfolio`; Vercel project is connected. Keep changes focused and do not commit directly to `main` unless explicitly requested.
-
-## Redesign in progress
-
-Redesign in progress: read docs/redesign-brief.md (plus docs/screenshots and docs/reference) and the facts in docs/context/ before working on the new layout. Facts come from docs/context/; layout and style come from the brief.
-
-Decisions and build phases are in PLAN.md. Follow it; where PLAN.md and docs/redesign-brief.md disagree, PLAN.md wins.
+- **Adding a project:** add an entry to `projects` in `src/content/projects.ts` and put its screenshots in `public/projects/`. Pick `layout`: `cover` (one wide shot, cropped from the top), `contain` (one image shown whole on a tinted panel) or `phones` (up to three portrait phone shots). `letter`/`color` drive the letter square; white text on `color` must reach 4.5:1 contrast. A new category goes in `categories` with a new `CategoryId`. Hide a Website or GitHub button by leaving its URL out.
+- **The sidebar is in the root layout** so it keeps its folder state across navigation. Only the folder of the current project opens by default; opening a project from anywhere opens its folder.
+- **Accessibility:** real `<a>`/`<button>` elements only, `aria-current="page"` on the active tab, `aria-expanded` on folders, collapsed folders are `inert`, sidebar targets ≥ 44px, visible focus ring, text contrast ≥ 4.5:1.
+- **Motion** lives only in the `prefers-reduced-motion: no-preference` block at the end of `globals.css`. Keep it subtle and keep it there.
+- **Facts vs. style:** facts about Patrick and his projects come from `docs/context/` (`patrick.md`, `infoUdah.md`, `infoNapas.md`). Don't invent numbers or claims; leave a visible `[TODO: …]` instead. Layout and style come from `docs/redesign-brief.md` and `docs/screenshots/`, and where they disagree, `PLAN.md` records the decisions that won.
+- Repository: `PatrickZ3/professionalPortfolio`; Vercel project is connected. Keep changes focused, and don't commit directly to `main` unless explicitly asked.

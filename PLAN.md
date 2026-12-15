@@ -17,7 +17,7 @@ Rebuild the site as the "browser" layout in `docs/redesign-brief.md`, on the `re
 | "Now building" card | Renamed **"Latest project"**, links to Udah? |
 | Contact | Links only: email, LinkedIn, GitHub, resume. Remove the EmailJS form, `@emailjs/browser` and its three env vars. No phone number |
 | Resume | Stays at `public/PatrickLay_Resume.pdf` (Patrick will replace the file before launch); not `/resume.pdf` |
-| Project images | `Project.image?: string` becomes `images: string[]` plus `layout: 'wide' \| 'phones'`. `phones` lays out up to 3 phone shots side by side on a tinted panel inside the 2:1 frame |
+| Project images | `Project.image?: string` becomes `images` plus `layout: 'cover' \| 'contain' \| 'phones'`. `cover` fills the 2:1 frame (Udah?), `contain` shows a 4:3 image whole on a tinted panel (Kompak, Jajan, Eventure), `phones` lays out up to 3 phone shots side by side (Napas) |
 | AI note | One line under the two columns on **Udah? and Napas only**: "Designed and built with Claude Code as a pair programmer: I made the product and design decisions and reviewed every change." |
 | Old route | `/allProject` redirects to `/projects` |
 | Open Graph | Per-page `opengraph-image` (title + "Patrick Lay" on the `--frame` lilac) |
@@ -29,11 +29,11 @@ Five projects; Coaca, onTrack, Gridfolio, the old portfolio and the Census ML pr
 
 | Project | Category | Status | Colour | Images / layout | Links | Notes |
 |---|---|---|---|---|---|---|
-| Udah? | Health tech | Shipped | `#2F9E6A` | `today-desktop.png`, `wide`, cropped from top | udah-plum.vercel.app · github.com/PatrickZ3/udah | Stack: Next.js, TypeScript, Neon Postgres, Drizzle (not Supabase). "Why I built it": the family question *udah minum obat?* and people who forget; mention dropping a caregiver feature to keep it personal-only. **No grandmother line.** |
+| Udah? | Health tech | Shipped | `#2F7D58` (brief's `#2F9E6A` was 3.4:1 with white) | `today-desktop.png`, `cover`, cropped from top | udah-plum.vercel.app · github.com/PatrickZ3/udah | Stack: Next.js, TypeScript, Neon Postgres, Drizzle (not Supabase). "Why I built it": the family question *udah minum obat?* and people who forget; mention dropping a caregiver feature to keep it personal-only. **No grandmother line.** |
 | Napas | Health tech | Shipped | `#2A6A9E` | `start`, `result-bad-air`, `result-canada-aqhi`, `phones` | napas-chi.vercel.app · github.com/PatrickZ3/Napas | New. Content from `infoNapas.md`; "Why I built it" = wildfire smoke, not knowing which mask |
-| Kompak | Productivity | Shipped | `#3B6FD8` | existing `kompak.png`, `wide` | GitHub only (demo backend is paused, so hide Website) | "What I learned" stays a TODO |
-| Jajan | Productivity | Shipped | `#C94B6B` | existing `jajan.png` | GitHub only | Stack React Native / TypeScript; "Why" from old copy (impulse spending, "buying treats"). "How it works" stays a TODO |
-| Eventure | Hackathons | Hackathon | `#B4561A` | existing `eventure.png`, `wide` | GitHub (team repo `Sawyerh1229/TheCallBacks`), no Website | "My role": front-end developer, 4-person team, 8-hour build, Toronto Tech Week 2025 |
+| Kompak | Productivity | Shipped | `#3B6FD8` | existing `kompak.png`, `contain` | GitHub only (demo backend is paused, so hide Website) | "What I learned" stays a TODO |
+| Jajan | Productivity | Shipped | `#C2416A` (brief's `#C94B6B` was 4.49:1) | existing `jajan.png`, `contain` | GitHub only | Stack React Native / TypeScript; "Why" from old copy (impulse spending, "buying treats"). "How it works" stays a TODO |
+| Eventure | Hackathons | Hackathon | `#B4561A` | existing `eventure.png`, `contain` | GitHub (team repo `Sawyerh1229/TheCallBacks`), no Website | "My role": front-end developer, 4-person team, 8-hour build, Toronto Tech Week 2025 |
 
 Any field with no source stays as a visible `TODO`; nothing gets invented.
 
@@ -58,6 +58,8 @@ Any field with no source stays as a visible `TODO`; nothing gets invented.
 Below 900px: a top bar with the address bar and a menu button. The drawer slides in from the left with the full sidebar and the 4 pinned tiles at its top. It closes when you navigate, press Esc or tap the backdrop. The stats strip becomes 2×2.
 
 ## Phases
+
+**Status (2026-12-15): all phases built on `redesign`, not pushed.** Phases 4 and 5 shipped as one commit, since the content files were needed by the sidebar in Phase 2. The favicon (Phase 3) was done first: a lilac clover, see `docs/favicon/`.
 
 Each phase is its own commit (or a small set of commits). Run `npm run lint` and `npm run build` after every phase. Nothing gets pushed until Patrick says so.
 
