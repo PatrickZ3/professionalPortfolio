@@ -40,7 +40,7 @@ export default function FolderGroup({ name, count, open, onToggle, level = "sub"
           <span className="text-[13px] font-medium text-sidebar-muted">
             <span className="sr-only">(</span>
             {count}
-            <span className="sr-only"> projects)</span>
+            <span className="sr-only">{count === 1 ? " project)" : " projects)"}</span>
           </span>
         )}
         <ChevronRight

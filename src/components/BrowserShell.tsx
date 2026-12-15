@@ -35,10 +35,13 @@ export default function BrowserShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   // While the drawer is open: Esc closes it, the page behind doesn't scroll,
-  // and focus moves into the drawer (and back to the menu button after).
+  // and focus moves into the drawer. On close, focus goes back to the menu
+  // button, or to the new page if the drawer closed because a link was followed.
   useEffect(() => {
     if (!drawerOpen) return;
     const menuButton = menuButtonRef.current;
+    const content = contentRef.current;
+    const openedAt = window.location.pathname;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setDrawerOpen(false);
     };
@@ -49,7 +52,8 @@ export default function BrowserShell({ children }: { children: ReactNode }) {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
-      menuButton?.focus();
+      if (window.location.pathname === openedAt) menuButton?.focus();
+      else content?.focus({ preventScroll: true });
     };
   }, [drawerOpen]);
 
