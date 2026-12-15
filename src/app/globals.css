@@ -158,6 +158,13 @@ html[data-theme="dark"] {
       inset 0 5px 8px -3px rgb(255 255 255 / 0.45);
   }
 
+  /* Theme switch: the hidden icon is faded out and turned away */
+  .theme-knob[data-dark="false"] .theme-moon,
+  .theme-knob[data-dark="true"] .theme-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
+  }
+
   /* Mobile drawer and its backdrop */
   .drawer {
     transform: translateX(-105%);
@@ -213,14 +220,43 @@ html[data-theme="dark"] {
     transition: opacity 260ms ease;
   }
 
-  /* Theme switch knob */
+  /* Theme switch: springy knob (it stretches while pressed, like iOS),
+     track colour change, and the sun and moon spinning into each other */
+  /* (Tailwind 4's translate-x/rotate utilities set the translate and rotate
+     properties, not transform, so those are what we transition.) */
   .theme-knob {
-    transition: transform 200ms cubic-bezier(0.3, 0.7, 0.3, 1);
+    transition:
+      translate 380ms cubic-bezier(0.34, 1.45, 0.64, 1),
+      width 200ms ease;
+  }
+  .theme-track {
+    transition: background-color 380ms ease;
+  }
+  .theme-icon {
+    transition:
+      opacity 300ms ease,
+      transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+
+  /* Theme change: for a moment every colour on the page fades to the new
+     theme together. ThemeToggle adds .theme-fade only for that moment. */
+  html.theme-fade,
+  html.theme-fade *:not(.theme-knob, .theme-icon, .theme-track),
+  html.theme-fade *::before,
+  html.theme-fade *::after {
+    transition:
+      background-color 450ms ease,
+      color 450ms ease,
+      border-color 450ms ease,
+      outline-color 450ms ease,
+      fill 450ms ease,
+      stroke 450ms ease,
+      box-shadow 450ms ease !important;
   }
 
   /* Folder open/close */
   .chevron {
-    transition: transform 180ms ease;
+    transition: rotate 180ms ease;
   }
   .folder-body {
     transition: grid-template-rows 200ms ease;
