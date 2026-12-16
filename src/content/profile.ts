@@ -6,7 +6,7 @@ export const profile = {
   timezone: "Toronto · Eastern Time",
   photo: "/portrait.png",
   // Draft from patrick.md. Patrick edits this before launch.
-  bio: "I grew up in Indonesia and now live in Toronto, where I work as an IT Support Analyst at Loblaw, helping move servers from an on-premise data centre to the cloud. On the side I design and build software products, from a Jira-style project board to two health apps: a medication tracker and an air-quality guide.",
+  bio: "I grew up in Indonesia and now live in Toronto, where I work as an **IT Support Analyst at Loblaw**, helping __move servers from an on-premise data centre to the cloud__. On the side I __design and build software products__, from a Jira-style project board to **two health apps**: a medication tracker and an air-quality guide.",
   stats: [
     { value: "4", label: "Projects shipped" },
     { value: "1", label: "Hackathon build" },

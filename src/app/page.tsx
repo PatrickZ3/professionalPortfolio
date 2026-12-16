@@ -2,12 +2,13 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import RichText, { plainText } from "@/components/RichText";
 import { profile } from "@/content/profile";
 import { getProject } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: { absolute: "Patrick Lay · Full-stack developer in Toronto" },
-  description: profile.bio,
+  description: plainText(profile.bio),
 };
 
 export default function AboutPage() {
@@ -29,7 +30,7 @@ export default function AboutPage() {
             <p className="text-[17px] text-muted">{profile.line}</p>
           </div>
         </div>
-        <p className="text-[18px] leading-[1.65] text-ink-2 sm:text-[19px]">{profile.bio}</p>
+        <p className="text-[18px] leading-[1.65] text-ink-2 sm:text-[19px]"><RichText text={profile.bio} /></p>
       </header>
 
       <section aria-label="At a glance">

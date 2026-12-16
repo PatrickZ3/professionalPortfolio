@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import MetaGrid from "@/components/MetaGrid";
 import ProjectGallery from "@/components/ProjectGallery";
 import ProjectLinks from "@/components/ProjectLinks";
+import RichText, { plainText } from "@/components/RichText";
 import { getCategory, getProject, projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.name, description: project.tagline };
+  return { title: project.name, description: plainText(project.tagline) };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -46,21 +47,21 @@ export default async function ProjectPage({ params }: Props) {
           </ol>
         </nav>
         <h1 className="page-title text-[44px] sm:text-[48px]">{project.name}</h1>
-        <p className="text-[18px] leading-[1.6] text-ink-2 sm:text-[19px]">{project.tagline}</p>
+        <p className="text-[18px] leading-[1.6] text-ink-2 sm:text-[19px]"><RichText text={project.tagline} /></p>
         <ProjectLinks project={project} />
       </header>
 
       <MetaGrid project={project} />
-      <ProjectGallery project={project} />
+      {project.slides.length > 0 && <ProjectGallery project={project} />}
 
       <div className="grid gap-10 sm:grid-cols-2">
         <section aria-labelledby="does" className="flex flex-col gap-3">
           <h2 id="does" className="section-label">What it does</h2>
-          <p className="leading-[1.7] text-ink-2">{project.does}</p>
+          <p className="leading-[1.7] text-ink-2"><RichText text={project.does} /></p>
         </section>
         <section aria-labelledby="story" className="flex flex-col gap-3">
           <h2 id="story" className="section-label">{project.story.label}</h2>
-          <p className="leading-[1.7] text-ink-2">{project.story.body}</p>
+          <p className="leading-[1.7] text-ink-2"><RichText text={project.story.body} /></p>
         </section>
       </div>
 

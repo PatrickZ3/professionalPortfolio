@@ -14,14 +14,14 @@ export const experience: ExperienceEntry[] = [
     role: "IT Support Analyst",
     company: "Loblaw Companies Limited",
     description:
-      "Moving IBM Power servers from an on-premise data centre to IBM Power for Google Cloud. I've run 28 server migrations with senior engineers and led 10 of them end to end, coordinating project managers, technical teams and business stakeholders.",
+      "Moving **IBM Power** servers from an on-premise data centre to **IBM Power for Google Cloud**. I've run **28 server migrations** with senior engineers and __led 10 of them end to end__, coordinating project managers, technical teams and business stakeholders.",
   },
   {
     dates: "Sep 2024 – Dec 2024 · Remote",
     role: "Software Engineer",
     company: "Armonía",
     description:
-      "Built full-stack features for a booking platform for beauty salons on a three-person team, with Next.js, TypeScript, PostgreSQL and AWS. Added five types of customizable booking restrictions and optimized the database for 20% faster writes.",
+      "Built __full-stack features for a booking platform__ for beauty salons on a three-person team, with **Next.js**, **TypeScript**, **PostgreSQL** and **AWS**. Added **five types** of customizable booking restrictions and optimized the database for __20% faster writes__.",
   },
 ];
 
@@ -48,9 +48,9 @@ export const community: CommunityEntry[] = [
     place: "Toronto, ON",
     dates: "Jun 2025",
     points: [
-      "Delivered a working product in an eight-hour build window as the front-end developer on a four-person interdisciplinary team.",
-      "Built the complete front-end for Eventure, a web app that helps people plan and manage their event selections, with Next.js, TypeScript and Tailwind CSS.",
-      "Worked with the back-end developer to bring OpenAI and Perplexity results and ElevenLabs Voice AI into the experience for personalized, natural interactions.",
+      "__Delivered a working product in an eight-hour build window__ as the **front-end developer** on a four-person interdisciplinary team.",
+      "Built the complete front-end for **Eventure**, a web app that helps people plan and manage their event selections, with **Next.js**, **TypeScript** and **Tailwind CSS**.",
+      "Worked with the back-end developer to bring **OpenAI** and **Perplexity** results and **ElevenLabs Voice AI** into the experience for personalized, natural interactions.",
     ],
     href: "/projects/eventure",
     hrefLabel: "See Eventure",
@@ -62,7 +62,7 @@ export const community: CommunityEntry[] = [
     dates: "Dec 2023 – May 2024",
     points: [
       "Helped plan and organize community Teamfight Tactics events.",
-      "Secured two sponsorships, in-game prizes from the game's publisher and a discounted venue rate from a local internet café, by contacting sponsors and preparing the supporting documents.",
+      "__Secured two sponsorships__, in-game prizes from the game's publisher and a discounted venue rate from a local internet café, by contacting sponsors and preparing the supporting documents.",
       "Inspected venues to make sure they met quality standards for players.",
     ],
   },
@@ -73,7 +73,7 @@ export const community: CommunityEntry[] = [
     dates: "Sep 2023 – May 2024",
     points: [
       "Designed graphics and produced videos for the organization's social media channels.",
-      "Led the marketing team by providing strategic direction and managing project timelines.",
+      "__Led the marketing team__ by providing strategic direction and managing project timelines.",
       "Supported on-site operations during events.",
     ],
   },

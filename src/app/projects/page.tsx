@@ -5,7 +5,7 @@ import { categories, projectsIn } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Everything Patrick Lay has built: health apps, productivity tools and hackathon projects.",
+  description: "Everything Patrick Lay has built: health apps, productivity tools, small builds, hackathon and school projects.",
 };
 
 export default function ProjectsPage() {

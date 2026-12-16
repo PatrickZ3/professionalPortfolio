@@ -1,6 +1,7 @@
 import { ArrowRight, Download } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import RichText from "@/components/RichText";
 import { community, education, experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 
@@ -31,7 +32,7 @@ export default function ExperiencePage() {
             <h2 className="text-[20px] font-semibold text-ink">
               {job.role} · {job.company}
             </h2>
-            <p className="leading-[1.65] text-ink-2">{job.description}</p>
+            <p className="leading-[1.65] text-ink-2"><RichText text={job.description} /></p>
             {job.href && (
               <Link href={job.href} className="mt-1 inline-flex items-center gap-1.5 self-start font-semibold text-link hover:underline">
                 {job.hrefLabel}
@@ -55,7 +56,9 @@ export default function ExperiencePage() {
               </div>
               <ul className="flex list-disc flex-col gap-1.5 pl-5 leading-[1.6] text-ink-2 marker:text-line-strong">
                 {item.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point}>
+                    <RichText text={point} />
+                  </li>
                 ))}
               </ul>
               {item.href && (

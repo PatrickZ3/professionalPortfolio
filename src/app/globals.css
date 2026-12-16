@@ -21,6 +21,7 @@
   --color-hackathon-bg: #fbeadb;
   --color-hackathon: #8a3e0f;
   --color-link: #3949c9;
+  --color-mark: rgb(240 178 46 / 0.7); /* highlighter underline on key phrases */
 
   /* Surfaces and states that flip in dark mode */
   --color-surface: #ffffff; /* cards, active tab, rows on the page */
@@ -66,6 +67,7 @@ html[data-theme="dark"] {
   --color-now-bg: #1e2c27;
   --color-now-line: #2f4a3d;
   --color-link: #a3adff;
+  --color-mark: rgb(222 166 52 / 0.65);
   --color-surface: #2a2d42;
   --color-hover: #303450;
   --color-tab-hover: rgb(255 255 255 / 0.06);
@@ -109,6 +111,17 @@ html[data-theme="dark"] {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
+  }
+
+  /* Key phrase in body copy: a thick amber highlighter underline, so it
+     can't be mistaken for a link (links are blue). Text stays ink. */
+  .key-phrase {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-mark);
+    text-decoration-thickness: 0.22em;
+    text-underline-offset: 0.12em;
+    text-decoration-skip-ink: none;
   }
 
   .page-title {

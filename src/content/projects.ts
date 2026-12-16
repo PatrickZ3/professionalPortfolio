@@ -1,6 +1,6 @@
-export type CategoryId = "health" | "productivity" | "hackathons";
+export type CategoryId = "health" | "productivity" | "small" | "hackathons" | "school";
 
-export type ProjectStatus = "In progress" | "Shipped" | "Hackathon";
+export type ProjectStatus = "In progress" | "Shipped" | "Hackathon" | "Prototype" | "Coursework" | "Practice";
 
 export type ProjectImage = {
   src: string;
@@ -28,9 +28,13 @@ export type Project = {
   category: CategoryId;
   status: ProjectStatus;
   type: string;
-  /** One line for the list row and sidebar. */
+  /** One line for the list row and sidebar. Plain text, no marks. */
   short: string;
-  /** Paragraph under the H1 on the project page. */
+  /**
+   * Paragraph under the H1 on the project page. This, `does` and `story.body`
+   * can use **bold** for tools and numbers and __underline__ for the key point
+   * (see RichText).
+   */
   tagline: string;
   stack: string[];
   does: string;
@@ -45,7 +49,9 @@ export type Project = {
 export const categories: { id: CategoryId; name: string }[] = [
   { id: "health", name: "Health tech" },
   { id: "productivity", name: "Productivity" },
+  { id: "small", name: "Small builds" },
   { id: "hackathons", name: "Hackathons" },
+  { id: "school", name: "School & learning" },
 ];
 
 export const projects: Project[] = [
@@ -59,13 +65,13 @@ export const projects: Project[] = [
     type: "Personal project",
     short: "Medication tracker for people who forget",
     tagline:
-      'A medication tracker for people who want to take their meds on time but forget. "Udah?" is Indonesian for "done yet?", and Cek the gecko does the asking.',
+      'A __medication tracker for people who want to take their meds on time but forget__. "Udah?" is Indonesian for "done yet?", and Cek the gecko does the asking.',
     stack: ["Next.js", "TypeScript", "Neon Postgres", "Drizzle"],
     does:
-      "Schedule your medications, get a push reminder at dose time, and log each dose with one tap. Udah? tracks side effects, warns you before you run out, shows how many of your recorded doses you took over time, and makes a PDF report for your doctor. Drug details come straight from Health Canada's Drug Product Database, and you can scan the DIN on the box: the photo is read on your phone and never uploaded.",
+      "Schedule your medications, get a **push reminder** at dose time, and __log each dose with one tap__. Udah? tracks side effects, warns you before you run out, shows how many of your recorded doses you took over time, and makes a **PDF report for your doctor**. Drug details come straight from **Health Canada's Drug Product Database**, and you can **scan the DIN** on the box: the photo is read on your phone and never uploaded.",
     story: {
       label: "Why I built it",
-      body: 'The name comes from a family question: "udah minum obat?", or "have you taken your medicine?" Udah? is for anyone who means to take their meds and forgets. I cut a caregiver feature to keep it personal-only, so the scope stays on what one person needs every day.',
+      body: 'The name comes from a family question: "udah minum obat?", or "have you taken your medicine?" Udah? is __for anyone who means to take their meds and forgets__. I **cut a caregiver feature** to keep it personal-only, so the scope stays on what one person needs every day.',
     },
     links: {
       website: "https://udah-plum.vercel.app",
@@ -159,13 +165,13 @@ export const projects: Project[] = [
     type: "Personal project",
     short: "Air quality and mask advice",
     tagline:
-      'A free web app that shows the air quality where you are and tells you whether you need a mask, and which one. "Napas" is Indonesian for "breath".',
+      'A free web app that shows the air quality where you are and __tells you whether you need a mask, and which one__. "Napas" is Indonesian for "breath".',
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vitest"],
     does:
-      "Napas uses your location, or any city you search, to show the air quality as a big number, a colour and a level in plain words, with one sentence of mask advice based on CDC, U.S. EPA and Health Canada guidance. In Canada it uses the official Air Quality Health Index from the nearest Environment Canada station. It also has a forecast, a mask guide and the closest pharmacies, and it runs entirely on your phone: no accounts, no server, nothing to pay.",
+      "Napas uses your location, or any city you search, to show the air quality as a big number, a colour and a level in plain words, with __one sentence of mask advice__ based on **CDC**, **U.S. EPA** and **Health Canada** guidance. In Canada it uses the official **Air Quality Health Index** from the nearest **Environment Canada** station. It also has a forecast, a mask guide and the closest pharmacies, and it runs entirely on your phone: **no accounts, no server, nothing to pay**.",
     story: {
       label: "Why I built it",
-      body: "During the wildfire smoke in Canada I didn't know whether to wear a mask, or which one, and I saw people wearing nothing or a full respirator for a short walk. The advice existed, but it was spread across several government websites and written for experts. Napas turns it into one clear answer on your phone.",
+      body: "During the **wildfire smoke in Canada** I didn't know whether to wear a mask, or which one, and I saw people wearing nothing or a full respirator for a short walk. The advice existed, but it was spread across several government websites and written for experts. Napas turns it into __one clear answer on your phone__.",
     },
     links: {
       website: "https://napas-chi.vercel.app",
@@ -207,10 +213,10 @@ export const projects: Project[] = [
     status: "Shipped",
     type: "Personal project",
     short: "Jira-inspired project boards",
-    tagline: "A Jira-inspired project management app with boards and drag-and-drop tasks.",
+    tagline: "A **Jira-inspired** project management app with boards and __drag-and-drop tasks__.",
     stack: ["Next.js", "Supabase", "Radix UI"],
     does:
-      "Create a board for each project, manage tasks with drag-and-drop cards, and track progress across the whole board in a clean, dark-themed interface.",
+      "Create a **board for each project**, manage tasks with **drag-and-drop cards**, and __track progress across the whole board__ in a clean, dark-themed interface.",
     story: {
       label: "What I learned",
       body: "[TODO: what you learned building Kompak]",
@@ -242,12 +248,12 @@ export const projects: Project[] = [
     type: "Personal project",
     short: "Curbs impulse spending",
     tagline:
-      'An expense tracker that helps curb impulse spending. "Jajan" is Indonesian for buying treats.',
+      'An **expense tracker** that helps __curb impulse spending__. "Jajan" is Indonesian for buying treats.',
     stack: ["React Native", "TypeScript"],
     does: "[TODO: how Jajan works]",
     story: {
       label: "Why I built it",
-      body: "I'm pretty bad at making good financial decisions because I'm impulsive, so I built this app to hold myself accountable for my spending.",
+      body: "I'm pretty bad at making good financial decisions because I'm impulsive, so I built this app to __hold myself accountable for my spending__.",
     },
     links: {
       github: "https://github.com/PatrickZ3/Jajan",
@@ -267,6 +273,121 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "stocktrack",
+    name: "StockTrack",
+    letter: "S",
+    color: "#0F6E7A",
+    category: "productivity",
+    status: "In progress",
+    type: "Personal project",
+    short: "Inventory tracker for small companies",
+    tagline:
+      "An **inventory tracker** where each company __keeps its products and stock in one place__ and logs what gets checked out.",
+    stack: ["React", "TypeScript", "Express", "PostgreSQL"],
+    does:
+      "Each company signs in and gets its own product list with **quantity, price, category and status**. Checking items out records a **transaction** that deducts the stock, so there's __a log of what was used and why__. The **React** front end talks to a **TypeScript Express API** with **JWT** sign-in and **bcrypt**-hashed passwords, on a **PostgreSQL** schema.",
+    story: {
+      label: "Why I built it",
+      body: "[TODO: why you built StockTrack and what you learned]",
+    },
+    links: {
+      github: "https://github.com/PatrickZ3/StockTrack",
+    },
+    slides: [],
+  },
+  {
+    slug: "boke",
+    name: "Boke",
+    letter: "B",
+    color: "#7A4FB0",
+    category: "productivity",
+    status: "Prototype",
+    type: "Personal project",
+    short: "React Native calendar app prototype",
+    tagline:
+      "An early **React Native** app built with **Expo**, with a calendar that shows an amount for each day. [TODO: what Boke is for]",
+    stack: ["React Native", "Expo", "TypeScript"],
+    does: "[TODO: what Boke does]",
+    story: {
+      label: "Why I built it",
+      body: "[TODO: why you built Boke]",
+    },
+    links: {},
+    slides: [],
+  },
+  {
+    slug: "coaca",
+    name: "Coaca",
+    letter: "C",
+    color: "#4B3FA0",
+    category: "small",
+    status: "Shipped",
+    type: "Personal project",
+    short: "Real-time weather for any city",
+    tagline:
+      "A weather app that gives you __real-time weather for any city__ in a clean, simple screen.",
+    stack: ["Next.js", "TypeScript", "OpenWeather API"],
+    does:
+      "Search for a city and Coaca shows the **temperature**, **real feel**, **wind speed**, **sky condition** and __the chance of rain__, with an icon for the sky. It pulls current conditions and the forecast from the **OpenWeather** API, and opens on **Toronto**.",
+    story: {
+      label: "What I learned",
+      body: "[TODO: what you learned building Coaca]",
+    },
+    links: {
+      website: "https://coaca2.vercel.app",
+      github: "https://github.com/PatrickZ3/Coaca2",
+    },
+    slides: [
+      {
+        layout: "cover",
+        images: [
+          {
+            src: "/projects/coaca/desktop.png",
+            alt: "Coaca showing Toronto: 1°, real feel -4°, wind 5.14 km/h, 0% chance of rain and broken clouds, under a city search bar.",
+            width: 2880,
+            height: 1800,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "christmas-game-night",
+    name: "Christmas Game Night",
+    letter: "G",
+    color: "#1F6B47",
+    category: "small",
+    status: "Shipped",
+    type: "Community event",
+    short: "Jeopardy, Pictionary and Charades for a party",
+    tagline:
+      "A Christmas party game for **COOL Toronto** that one MC runs from a laptop on a projector: __three games, up to six teams, one champion__.",
+    stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+    does:
+      "The MC picks **2 to 6 teams**, which games to play and the points, then runs **Jeopardy**, **Pictionary** and **Charades**, with tabs to switch between them. Scores carry across every game to a final results screen, and each game night is __saved automatically in the browser__, so a refresh never loses the scores. It's **one HTML file**: no server, no build step, and it works offline.",
+    story: {
+      label: "Why I built it",
+      body: "I built it for a **40-minute** Christmas team-bonding night at a church community event, with __about 20 people in three teams__. [TODO: how the night went]",
+    },
+    links: {
+      website: "https://patrickz3.github.io/gbi-christmas-2026/",
+      github: "https://github.com/PatrickZ3/gbi-christmas-2026",
+    },
+    slides: [
+      {
+        layout: "cover",
+        images: [
+          {
+            src: "/projects/christmas-game/setup.png",
+            alt: "COOL Toronto Christmas Game Night setup screen: number of teams, team names, games to play and points for each place.",
+            width: 2880,
+            height: 1800,
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "eventure",
     name: "Eventure",
     letter: "E",
@@ -276,13 +397,13 @@ export const projects: Project[] = [
     type: "Toronto Tech Week 2025",
     short: "AI event picks with a voice assistant",
     tagline:
-      "Suggests events that fit your interests and your free time. Built in eight hours at the Toronto Tech Week Hackathon 2025.",
+      "Suggests events that fit __your interests and your free time__. Built in **eight hours** at the **Toronto Tech Week Hackathon 2025**.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI"],
     does:
-      "Eventure matches events to your preferences and availability with AI suggestions, and has an ElevenLabs voice assistant you can talk to.",
+      "Eventure __matches events to your preferences and availability__ with **AI suggestions**, and has an **ElevenLabs voice assistant** you can talk to.",
     story: {
       label: "My role",
-      body: "I was the front-end developer on a four-person team and built the complete front-end with Next.js, TypeScript and Tailwind CSS. I worked with the back-end developer to bring OpenAI and Perplexity results and ElevenLabs Voice AI into the experience. We delivered a working product in the eight-hour build window at Toronto Tech Week in June 2025.",
+      body: "I was the **front-end developer** on a four-person team and built the complete front-end with **Next.js**, **TypeScript** and **Tailwind CSS**. I worked with the back-end developer to bring **OpenAI** and **Perplexity** results and **ElevenLabs Voice AI** into the experience. We __delivered a working product in the eight-hour build window__ at Toronto Tech Week in June 2025.",
     },
     links: {
       github: "https://github.com/Sawyerh1229/TheCallBacks",
@@ -300,6 +421,121 @@ export const projects: Project[] = [
         ],
       },
     ],
+  },
+  {
+    slug: "census-income",
+    name: "Census Income Prediction",
+    letter: "I",
+    color: "#8A4B12",
+    category: "school",
+    status: "Coursework",
+    type: "Data Mining · TMU",
+    short: "Predicts income from census data",
+    tagline:
+      "A **machine learning** pipeline that predicts __whether a person earns more than $50K a year__ from the **UCI Census Income** dataset.",
+    stack: ["Python", "pandas", "scikit-learn", "Jupyter"],
+    does:
+      "We cleaned the data, grouped categories such as occupation and country, one-hot encoded them, and compared **five models**: Logistic Regression, Decision Tree, Random Forest, k-NN and SVM. They averaged __about 80% accuracy__, and the best reached **about 85%**.",
+    story: {
+      label: "My role",
+      body: "A course project for **Data Mining** at Toronto Metropolitan University, done with a teammate. [TODO: which parts you did]",
+    },
+    links: {
+      github: "https://github.com/PatrickZ3/Data-Mining-Adult-s-Income",
+    },
+    slides: [],
+  },
+  {
+    slug: "war-card-game",
+    name: "War Card Game",
+    letter: "W",
+    color: "#A3342B",
+    category: "school",
+    status: "Coursework",
+    type: "TMU coursework",
+    short: "The card game War in Haskell and Elixir",
+    tagline:
+      "The two-player card game **War**, written twice: __once in Haskell and once in Elixir__.",
+    stack: ["Haskell", "Elixir"],
+    does:
+      "Given a shuffled deck, the program __deals the cards to two players and plays the game out__ to find the winner. Both versions are written in a **functional** style and come with **unit tests**. This page links the Haskell version; the Elixir one is in the War-Card-Game-in-Elixir repo on my GitHub.",
+    story: {
+      label: "What I learned",
+      body: "[TODO: what you learned writing the same game in two functional languages]",
+    },
+    links: {
+      github: "https://github.com/PatrickZ3/War-Card-Game-in-Haskell",
+    },
+    slides: [],
+  },
+  {
+    slug: "ai-prolog",
+    name: "AI in Prolog",
+    letter: "P",
+    color: "#5B5F1E",
+    category: "school",
+    status: "Coursework",
+    type: "Artificial Intelligence · TMU",
+    short: "Logic, search and puzzles in Prolog",
+    tagline:
+      "Five **Prolog** assignments from my **Artificial Intelligence** courses: __knowledge bases, search and puzzle solving__.",
+    stack: ["Prolog"],
+    does:
+      "Includes **knowledge bases** for books and a grocery bill, list manipulation, **merge sort**, a **highest-cost path** search, __constraint solvers__ for cryptarithms, **KenKen** and a class **timetable**, and **planning** problems such as changing a tire.",
+    story: {
+      label: "What I learned",
+      body: "[TODO: what you learned from the AI courses]",
+    },
+    links: {
+      github: "https://github.com/PatrickZ3/Artificial-Intelligence-Projects",
+    },
+    slides: [],
+  },
+  {
+    slug: "data-science-labs",
+    name: "Data Science Labs",
+    letter: "D",
+    color: "#2E5E8C",
+    category: "school",
+    status: "Coursework",
+    type: "Intro to Data Science · TMU",
+    short: "Jupyter labs from my A+ data science course",
+    tagline:
+      "Weekly **Jupyter** labs from **Introduction to Data Science** at Toronto Metropolitan University, where I __earned an A+__.",
+    stack: ["Python", "Jupyter", "SQL"],
+    does:
+      "The labs cover **SQL** data management, **statistics and probability distributions**, **regression analysis**, a **heart disease** dataset, and __natural language processing__ for text classification.",
+    story: {
+      label: "What I learned",
+      body: "[TODO: what you learned in the course]",
+    },
+    links: {
+      github: "https://github.com/PatrickZ3/DataScience-Labs",
+    },
+    slides: [],
+  },
+  {
+    slug: "react-practice",
+    name: "React + .NET Practice",
+    letter: "R",
+    color: "#6A4C9C",
+    category: "school",
+    status: "Practice",
+    type: "Self-study",
+    short: "React apps with .NET and Express back ends",
+    tagline:
+      "Practice projects from __learning full-stack React__ with two different back ends: **ASP.NET Core** and **Express**.",
+    stack: ["React", "ASP.NET Core", "Entity Framework", "TypeScript"],
+    does:
+      "**study-react-github** pairs a React app with an **ASP.NET Core** API on **.NET 9** that __stores products in PostgreSQL__ through **Entity Framework Core**. **react-dotnet** is a filterable product table built from small React components, and **react---express-TS** is a **TypeScript** React front end with sign-in and product pages.",
+    story: {
+      label: "What I learned",
+      body: "[TODO: what you learned from these]",
+    },
+    links: {
+      github: "https://github.com/PatrickZ3/study-react-github",
+    },
+    slides: [],
   },
 ];
 
