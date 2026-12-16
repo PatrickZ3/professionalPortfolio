@@ -1,6 +1,6 @@
 export type CategoryId = "health" | "productivity" | "small" | "hackathons" | "school";
 
-export type ProjectStatus = "In progress" | "Shipped" | "Hackathon" | "Prototype" | "Coursework" | "Practice";
+export type ProjectStatus = "In progress" | "Shipped" | "Hackathon" | "Coursework" | "Practice";
 
 export type ProjectImage = {
   src: string;
@@ -250,10 +250,11 @@ export const projects: Project[] = [
     tagline:
       'An **expense tracker** that helps __curb impulse spending__. "Jajan" is Indonesian for buying treats.',
     stack: ["React Native", "TypeScript"],
-    does: "[TODO: how Jajan works]",
+    does:
+      "Jajan is built around a **calendar view**. Add today's expenses, pick a **category** and an **emoji** for each one, and the calendar __shows how much you spent on each day__.",
     story: {
       label: "Why I built it",
-      body: "I'm pretty bad at making good financial decisions because I'm impulsive, so I built this app to __hold myself accountable for my spending__.",
+      body: "I'm pretty bad at making good financial decisions because I'm impulsive, so I built this app to __hold myself accountable for my spending__. It started as an earlier prototype called Boke.",
     },
     links: {
       github: "https://github.com/PatrickZ3/Jajan",
@@ -278,8 +279,8 @@ export const projects: Project[] = [
     letter: "S",
     color: "#0F6E7A",
     category: "productivity",
-    status: "In progress",
-    type: "Personal project",
+    status: "Shipped",
+    type: "Practice project",
     short: "Inventory tracker for small companies",
     tagline:
       "An **inventory tracker** where each company __keeps its products and stock in one place__ and logs what gets checked out.",
@@ -288,31 +289,11 @@ export const projects: Project[] = [
       "Each company signs in and gets its own product list with **quantity, price, category and status**. Checking items out records a **transaction** that deducts the stock, so there's __a log of what was used and why__. The **React** front end talks to a **TypeScript Express API** with **JWT** sign-in and **bcrypt**-hashed passwords, on a **PostgreSQL** schema.",
     story: {
       label: "Why I built it",
-      body: "[TODO: why you built StockTrack and what you learned]",
+      body: "I built StockTrack as practice while applying to a company, to __learn the tech stack they use__. It's made for a **small company** that needs to keep track of its stock.",
     },
     links: {
       github: "https://github.com/PatrickZ3/StockTrack",
     },
-    slides: [],
-  },
-  {
-    slug: "boke",
-    name: "Boke",
-    letter: "B",
-    color: "#7A4FB0",
-    category: "productivity",
-    status: "Prototype",
-    type: "Personal project",
-    short: "React Native calendar app prototype",
-    tagline:
-      "An early **React Native** app built with **Expo**, with a calendar that shows an amount for each day. [TODO: what Boke is for]",
-    stack: ["React Native", "Expo", "TypeScript"],
-    does: "[TODO: what Boke does]",
-    story: {
-      label: "Why I built it",
-      body: "[TODO: why you built Boke]",
-    },
-    links: {},
     slides: [],
   },
   {
@@ -331,7 +312,7 @@ export const projects: Project[] = [
       "Search for a city and Coaca shows the **temperature**, **real feel**, **wind speed**, **sky condition** and __the chance of rain__, with an icon for the sky. It pulls current conditions and the forecast from the **OpenWeather** API, and opens on **Toronto**.",
     story: {
       label: "What I learned",
-      body: "[TODO: what you learned building Coaca]",
+      body: "Coaca taught me the basics of __calling an API and showing its data on the front end__.",
     },
     links: {
       website: "https://coaca2.vercel.app",
@@ -438,7 +419,7 @@ export const projects: Project[] = [
       "We cleaned the data, grouped categories such as occupation and country, one-hot encoded them, and compared **five models**: Logistic Regression, Decision Tree, Random Forest, k-NN and SVM. They averaged __about 80% accuracy__, and the best reached **about 85%**.",
     story: {
       label: "My role",
-      body: "A course project for **Data Mining** at Toronto Metropolitan University, done with a teammate. [TODO: which parts you did]",
+      body: "A course project for **Data Mining** at Toronto Metropolitan University, done with a teammate. I built __the first half of the models__ we compared.",
     },
     links: {
       github: "https://github.com/PatrickZ3/Data-Mining-Adult-s-Income",
@@ -461,7 +442,7 @@ export const projects: Project[] = [
       "Given a shuffled deck, the program __deals the cards to two players and plays the game out__ to find the winner. Both versions are written in a **functional** style and come with **unit tests**. This page links the Haskell version; the Elixir one is in the War-Card-Game-in-Elixir repo on my GitHub.",
     story: {
       label: "What I learned",
-      body: "[TODO: what you learned writing the same game in two functional languages]",
+      body: "Writing the same game twice showed me that __Haskell and Elixir behave differently__, even when they give the same output.",
     },
     links: {
       github: "https://github.com/PatrickZ3/War-Card-Game-in-Haskell",
@@ -484,7 +465,7 @@ export const projects: Project[] = [
       "Includes **knowledge bases** for books and a grocery bill, list manipulation, **merge sort**, a **highest-cost path** search, __constraint solvers__ for cryptarithms, **KenKen** and a class **timetable**, and **planning** problems such as changing a tire.",
     story: {
       label: "What I learned",
-      body: "[TODO: what you learned from the AI courses]",
+      body: "I learned to __break an action into small logical steps__. To change a car tire, we had to think through every step, and each step needs certain conditions to be true first: before you can **jack up the car**, some criteria have to be met. It was a lot of fun, and I loved this course.",
     },
     links: {
       github: "https://github.com/PatrickZ3/Artificial-Intelligence-Projects",
@@ -507,7 +488,7 @@ export const projects: Project[] = [
       "The labs cover **SQL** data management, **statistics and probability distributions**, **regression analysis**, a **heart disease** dataset, and __natural language processing__ for text classification.",
     story: {
       label: "What I learned",
-      body: "[TODO: what you learned in the course]",
+      body: "I learned __different ways to visualize data__ and different ways to **clean** it.",
     },
     links: {
       github: "https://github.com/PatrickZ3/DataScience-Labs",
@@ -530,7 +511,7 @@ export const projects: Project[] = [
       "**study-react-github** pairs a React app with an **ASP.NET Core** API on **.NET 9** that __stores products in PostgreSQL__ through **Entity Framework Core**. **react-dotnet** is a filterable product table built from small React components, and **react---express-TS** is a **TypeScript** React front end with sign-in and product pages.",
     story: {
       label: "What I learned",
-      body: "[TODO: what you learned from these]",
+      body: "These taught me __the fundamentals of React and .NET__.",
     },
     links: {
       github: "https://github.com/PatrickZ3/study-react-github",

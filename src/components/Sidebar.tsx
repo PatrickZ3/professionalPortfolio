@@ -80,7 +80,9 @@ export default function Sidebar({ onClose }: Props) {
       {!onClose && <AddressBar />}
       <PinnedTiles />
 
-      <nav aria-label="Site" className="-mx-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 pb-1">
+      {/* relative: contains the absolutely positioned sr-only labels, which would
+          otherwise escape the scroll clip and make the whole page scroll. */}
+      <nav aria-label="Site" className="relative -mx-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 pb-1">
         <ul className="flex flex-col gap-0.5">
           {mainTabs.map((tab) => (
             <li key={tab.href}>
