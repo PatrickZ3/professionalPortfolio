@@ -1,155 +1,78 @@
-"use client"
+import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import Project from "./components/project"
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import RichText, { plainText } from "@/components/RichText";
+import { profile } from "@/content/profile";
+import { getProject } from "@/content/projects";
 
+export const metadata: Metadata = {
+  title: { absolute: "Patrick Lay · Full-stack developer in Toronto" },
+  description: plainText(profile.bio),
+};
 
-export default function Home() {
-
-  const router = useRouter();
-
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [touchStartX, setTouchStartX] = useState(0);
-  const [touchEndX, setTouchEndX] = useState(0);
-
-  useEffect(() => {
-    const handleTouchStart = (e: TouchEvent) => {
-      if (window.innerWidth <= 480) {
-        setTouchStartX(e.touches[0].clientX);
-      }
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (window.innerWidth <= 480) {
-        setTouchEndX(e.touches[0].clientX);
-      }
-    };
-
-    const handleTouchEnd = () => {
-      if (window.innerWidth > 480) return;
-
-      const swipeDistance = touchStartX - touchEndX;
-      if (swipeDistance > 50) {
-
-        setIsMenuOpen(true);
-      } else if (swipeDistance < -50) {
-
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("touchstart", handleTouchStart);
-    document.addEventListener("touchmove", handleTouchMove);
-    document.addEventListener("touchend", handleTouchEnd);
-
-    return () => {
-      document.removeEventListener("touchstart", handleTouchStart);
-      document.removeEventListener("touchmove", handleTouchMove);
-      document.removeEventListener("touchend", handleTouchEnd);
-    };
-  }, [touchStartX, touchEndX]);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const menu = document.querySelector(".menu-links");
-      const icon = document.querySelector(".hamburger-icon");
-
-      if (
-        isMenuOpen &&
-        menu &&
-        !menu.contains(event.target as Node) &&
-        icon &&
-        !icon.contains(event.target as Node)
-      ) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("click", handleClickOutside);
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, [isMenuOpen]);
+export default function AboutPage() {
+  const latest = getProject(profile.latestProject)!;
 
   return (
-    <div>
-      <section className="profile" id="profile">
-        <div className="section__pic-container"></div>
-        <div className="section__text">
-          <h1 className="title"> Patrick<span className="dot">.</span>Lay</h1>
-          <p className="section__text__p2">Full-Stack Software Engineer</p>
-          <div className="btn-container">
-            <button
-              className="btn btn-color-2"
-              onClick={() => window.open('/PatrickLay_Resume.pdf', '_blank')}
-            >
-              Download Resume
-            </button>
-            <button
-              className="btn btn-color-1"
-              onClick={() => location.href = '#contact'}
-            >
-              {`Let's Connect 👋`}
-            </button>
+    <article className="flex flex-col gap-12">
+      <header className="flex flex-col gap-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+          <div className="photo-blob size-[104px] shrink-0">
+            <Image src={profile.photo} alt="Patrick Lay" fill priority sizes="104px" className="object-cover" />
           </div>
-          <div className="socials-container">
-            <Image
-              src="/linkedin.png"
-              alt="My LinkedIn Profile"
-              className="icon"
-              onClick={() => window.open('https://www.linkedin.com/in/pslay/', '_blank')}
-              width={32}
-              height={32}
-            />
-            <Image
-              src="/github.png"
-              alt="My GitHub Profile"
-              className="icon"
-              onClick={() => window.open('https://www.github.com/PatrickZ3', '_blank')}
-              width={32}
-              height={32}
-            />
-            <a
-              href="mailto:Patzesantoso@gmail.com"
-              className="flex items-center gap-2 text-foreground hover:text-primary transition-colors group"
-              aria-label="Email"
-            >
-              <Image
-                src="/MailIcon.png"
-                alt="Mail Me Icon"
-                className="icon"
-                width={32}
-                height={32}
-              />
-              <span className="text-sm font-medium hidden sm:inline">Patzesantoso@gmail.com</span>
-            </a>
+          <div className="flex flex-col items-start gap-2">
+            <p className="inline-flex items-center gap-2 rounded-full bg-success-bg px-3 py-1 text-sm font-semibold text-success">
+              <span className="size-2 rounded-full bg-success" aria-hidden="true" />
+              {profile.badge}
+            </p>
+            <h1 className="page-title text-[40px] sm:text-[44px]">{profile.name}</h1>
+            <p className="text-[17px] text-muted">{profile.line}</p>
           </div>
         </div>
+        <p className="text-[18px] leading-[1.65] text-ink-2 sm:text-[19px]"><RichText text={profile.bio} /></p>
+      </header>
+
+      <section aria-label="At a glance">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-4">
+          {profile.stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse justify-end gap-1 bg-page p-5">
+              <dt className="text-[15px] text-muted">{s.label}</dt>
+              <dd className="font-display text-[30px] leading-tight font-semibold tracking-[-0.02em] text-ink">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="projects" id="projects">
-        <div className="section__text__p1">My Featured</div>
-        <div className="title">Projects</div>
-        <div className="skills-details-container">
-          <Project />
+      <section aria-labelledby="skills" className="flex flex-col gap-4">
+        <h2 id="skills" className="section-label">Skills</h2>
+        <dl className="divide-y divide-line border-y border-line">
+          {profile.skills.map((row) => (
+            <div key={row.label} className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-6">
+              <dt className="shrink-0 font-semibold text-ink sm:w-40">{row.label}</dt>
+              <dd className="text-ink-2">{row.values.join(" · ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-        </div>
-        <button
-          className="btn-learnMore !pt-4"
-          onClick={() => router.push("/allProject")}
+      <section aria-labelledby="latest">
+        <Link
+          href={`/projects/${latest.slug}`}
+          className="latest-card group flex flex-col gap-3 rounded-[14px] border border-now-line bg-now-bg p-6 sm:flex-row sm:items-center sm:justify-between sm:px-7"
         >
-          <div className="learnMore ">More Projects </div>
-          <Image
-            src="/next.png"
-            alt="next"
-            className="nextArrow"
-            width={15}
-            height={15}
-          />
-        </button>
+          <span className="flex flex-col gap-1">
+            <span id="latest" className="section-label text-success">Latest project</span>
+            <span className="text-[19px] font-semibold text-ink">
+              {latest.name} — {latest.short.charAt(0).toLowerCase() + latest.short.slice(1)}
+            </span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-success">
+            Open project
+            <ArrowRight size={18} aria-hidden="true" className="arrow" />
+          </span>
+        </Link>
       </section>
-
-    </div>
+    </article>
   );
 }
