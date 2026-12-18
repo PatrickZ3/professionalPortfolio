@@ -219,7 +219,7 @@ export const projects: Project[] = [
       "Create a **board for each project**, manage tasks with **drag-and-drop cards**, and __track progress across the whole board__ in a clean, dark-themed interface.",
     story: {
       label: "What I learned",
-      body: "[TODO: what you learned building Kompak]",
+      body: "Kompak taught me the basics of **Next.js**. The hardest part was making task cards __draggable between progress columns__. If the whole modal was draggable, clicking **Edit task** didn't work, so I made only its top-left corner the drag handle, and Edit task worked again.",
     },
     links: {
       github: "https://github.com/PatrickZ3/Kompak",

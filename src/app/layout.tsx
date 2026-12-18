@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s · Patrick Lay",
   },
   description:
-    "Patrick Lay is a full-stack developer in Toronto who builds software products, including health apps like Udah? and Napas.",
+    "Patrick Lay is a full-stack developer in Toronto who designs and builds digital products, from first idea to launch.",
   openGraph: {
     siteName: "Patrick Lay",
     type: "website",

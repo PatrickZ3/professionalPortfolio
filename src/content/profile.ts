@@ -1,12 +1,21 @@
 export const profile = {
   name: "Patrick Lay",
-  badge: "Open to software & eHealth roles",
-  line: "Full-stack developer · Toronto · Originally from Indonesia",
+  badge: "Open to software roles",
+  line: "Full-stack developer",
+  // Big headline on the About page. __text__ gets the highlighter underline.
+  headline: "I design and build __digital products__, from first idea to launch.",
+  // Quick facts in the About page's profile column.
+  facts: [
+    { icon: "location", text: "Toronto, from Indonesia" },
+    { icon: "school", text: "TMU, Computer Science" },
+    { icon: "languages", text: "English, Indonesian" },
+  ],
   location: "Toronto",
   timezone: "Toronto · Eastern Time",
   photo: "/portrait.png",
   // Draft from patrick.md. Patrick edits this before launch.
-  bio: "I grew up in Indonesia and now live in Toronto, where I work as an **IT Support Analyst at Loblaw**, helping __move servers from an on-premise data centre to the cloud__. On the side I __design and build software products__, from a Jira-style project board to **two health apps**: a medication tracker and an air-quality guide.",
+  bio: "I grew up in Indonesia and now live in Toronto. By day I __move servers from an on-premise data centre to the cloud__ at **Loblaw**. On the side I build web and mobile apps, from a Jira-style project board to a medication tracker and an air-quality guide.",
+  // Not shown right now (the About page's stats section is commented out).
   stats: [
     { value: "4", label: "Projects shipped" },
     { value: "1", label: "Hackathon build" },
