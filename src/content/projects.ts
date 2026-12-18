@@ -356,7 +356,7 @@ export const projects: Project[] = [
     },
     slides: [
       {
-        layout: "cover",
+        layout: "contain",
         images: [
           {
             src: "/projects/christmas-game/jeopardy.png",
