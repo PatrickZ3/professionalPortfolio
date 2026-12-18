@@ -25,7 +25,7 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Editor and system files
-.DS_Store
+**/.DS_Store
 Thumbs.db
 .vscode/
 .idea/
