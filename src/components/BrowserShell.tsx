@@ -12,7 +12,7 @@ import Sidebar from "@/components/Sidebar";
  * sidebar keeps its folder state.
  *
  * Below 900px the sidebar moves into a slide-over drawer opened from a compact
- * top bar (address bar + menu button).
+ * top bar (menu button + address bar), on the same side as the drawer.
  */
 export default function BrowserShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -73,7 +73,6 @@ export default function BrowserShell({ children }: { children: ReactNode }) {
 
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 -mx-2 -mt-2 mb-2 flex items-center gap-2 bg-frame p-2 nav:hidden">
-        <AddressBar className="flex-1" />
         <button
           ref={menuButtonRef}
           type="button"
@@ -85,6 +84,7 @@ export default function BrowserShell({ children }: { children: ReactNode }) {
         >
           <Menu size={20} aria-hidden="true" />
         </button>
+        <AddressBar className="flex-1" />
       </header>
 
       {/* Mobile drawer */}
