@@ -345,10 +345,10 @@ export const projects: Project[] = [
       "A Christmas party game for **COOL Toronto** that one MC runs from a laptop on a projector: __three games, up to six teams, one champion__.",
     stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
     does:
-      "The MC picks **2 to 6 teams**, which games to play and the points, then runs **Jeopardy**, **Pictionary** and **Charades**, with tabs to switch between them. Scores carry across every game to a final results screen, and each game night is __saved automatically in the browser__, so a refresh never loses the scores. It's **one HTML file**: no server, no build step, and it works offline.",
+      "The MC picks **2 to 6 teams**, which games to play and the points, then runs **Jeopardy**, **Pictionary** and **Charades**, with tabs to switch between them. Every prompt has its own **countdown timer**. Scores carry across every game to a final results screen, and each game night is __saved automatically in the browser__, so a refresh never loses the scores. It's **one HTML file**: no server, no build step, and it works offline.",
     story: {
       label: "Why I built it",
-      body: "I built it for a **40-minute** Christmas team-bonding night at a church community event, with __about 20 people in three teams__. [TODO: how the night went]",
+      body: "I built it for a **40-minute** Christmas team-bonding night at a church community event, with __about 20 people in three teams__. People enjoyed it: the games were fun to play, and they liked the festive, Christmassy design.",
     },
     links: {
       website: "https://patrickz3.github.io/gbi-christmas-2026/",
