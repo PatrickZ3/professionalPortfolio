@@ -294,6 +294,25 @@ html[data-theme="dark"] {
   .drawer-backdrop {
     transition: opacity 200ms ease;
   }
+
+  /* Profile photo: the blob slowly morphs around its resting shape
+     (the motion is carried over from the old site) */
+  .photo-blob {
+    animation: photo-morph 8s ease-in-out infinite;
+  }
+}
+
+@keyframes photo-morph {
+  0%,
+  100% {
+    border-radius: 47% 53% 42% 58% / 56% 44% 56% 44%;
+  }
+  33% {
+    border-radius: 60% 40% 55% 45% / 42% 60% 40% 58%;
+  }
+  66% {
+    border-radius: 38% 62% 60% 40% / 62% 40% 60% 38%;
+  }
 }
 
 @keyframes page-enter {
