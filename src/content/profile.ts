@@ -12,7 +12,7 @@ export const profile = {
   ],
   location: "Toronto",
   timezone: "Toronto · Eastern Time",
-  photo: "/portrait.png",
+  photo: "/portrait.jpg",
   // Draft from patrick.md. Patrick edits this before launch.
   bio: "I grew up in Indonesia and now live in Toronto. By day I __move servers from an on-premise data centre to the cloud__ at **Loblaw**. On the side I build web and mobile apps, from a Jira-style project board to a medication tracker and an air-quality guide.",
   // Not shown right now (the About page's stats section is commented out).
