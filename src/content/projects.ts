@@ -359,10 +359,10 @@ export const projects: Project[] = [
         layout: "cover",
         images: [
           {
-            src: "/projects/christmas-game/setup.png",
-            alt: "COOL Toronto Christmas Game Night setup screen: number of teams, team names, games to play and points for each place.",
-            width: 2880,
-            height: 1800,
+            src: "/projects/christmas-game/jeopardy.png",
+            alt: "COOL Toronto Christmas Game Night's Jeopardy board: scores for Teams A, B and C, a prompt to pick the starting team, and 100 to 300 point tiles under Bible, Christmas, Movies, Weight Guess, Logic and Memory.",
+            width: 2286,
+            height: 1634,
           },
         ],
       },
