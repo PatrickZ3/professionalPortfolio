@@ -1,7 +1,6 @@
 export const profile = {
   name: "Patrick Lay",
-  badge: "Open to software roles",
-  line: "Full-stack developer",
+  badge: "Open to SWE & PM roles",
   // Big headline on the About page. __text__ gets the highlighter underline.
   headline: "I design and build __digital products__, from first idea to launch.",
   // Quick facts in the About page's profile column.
@@ -14,7 +13,7 @@ export const profile = {
   timezone: "Toronto · Eastern Time",
   photo: "/portrait.jpg",
   // Draft from patrick.md. Patrick edits this before launch.
-  bio: "I grew up in Indonesia and now live in Toronto. By day I __move servers from an on-premise data centre to the cloud__ at **Loblaw**. On the side I build web and mobile apps, from a Jira-style project board to a medication tracker and an air-quality guide.",
+  bio: "I grew up in Indonesia and now live in Toronto. By day I __move servers from an on-premise data centre to the cloud__ at **Loblaw**, where I've led **10 of 28** migrations end to end, working with project managers, engineers and business teams. On the side I build web and mobile apps, from a Jira-style project board to a medication tracker and an air-quality guide.",
   // Not shown right now (the About page's stats section is commented out).
   stats: [
     { value: "4", label: "Projects shipped" },

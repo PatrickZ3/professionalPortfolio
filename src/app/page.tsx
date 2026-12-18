@@ -41,7 +41,6 @@ export default function AboutPage() {
               <p className="font-display text-[28px] leading-tight font-semibold tracking-[-0.02em] text-ink">
                 {profile.name}
               </p>
-              <p className="text-muted">{profile.line}</p>
               <p className="mt-1 inline-flex items-center gap-2 rounded-full bg-success-bg px-3 py-1 text-sm font-semibold text-success">
                 <span className="size-2 rounded-full bg-success" aria-hidden="true" />
                 {profile.badge}
