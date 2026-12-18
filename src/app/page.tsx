@@ -8,7 +8,7 @@ import { profile } from "@/content/profile";
 import { getProject } from "@/content/projects";
 
 export const metadata: Metadata = {
-  title: { absolute: "Patrick Lay · Full-stack developer in Toronto" },
+  title: { absolute: "Patrick Lay" },
   description: plainText(profile.bio),
 };
 
